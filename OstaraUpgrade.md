@@ -16,7 +16,7 @@ The key feature of Ostara Upgrade is the platform version range specific transfo
 
 Below is an example Ostara configuration.
 
-[Ostara Upgrade Chaining](ostara-upgrade-chaining.png)
+![Ostara Upgrade Chaining](ostara-upgrade-chaining.png)
 
 ### Upgrade step
 #### Overview
