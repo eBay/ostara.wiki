@@ -10,6 +10,10 @@ upgrade operation to the [Ostara Upgrade module].
 
 The service chains together commands to accomplish the upgrade operations. Each command performs atomic operations based on the input parameters.
 
+## Architecture
+
+![Ostara Service Architecture](img/ostara-service-architecture.png)
+
 ## Configuration
 
 ### Service configuration
