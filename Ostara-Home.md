@@ -1,5 +1,8 @@
-Welcome to the ostara wiki!
+## The User Experience
 
-* [Overview](Ostara-Home)
-* [OstaraService](OstaraService)
-* [OstaraUprade](OstaraUpgrade)
+![User Experience](img/ostara-user-experience.png)
+
+## Future Directions
+
+![Future Directions](img/ostara-future-directions.png)
+
