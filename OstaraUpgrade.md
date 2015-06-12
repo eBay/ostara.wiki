@@ -3,13 +3,38 @@
 This is a command line tool which applies all the application upgrade operations. It works on a local directory structure and is designed to be plugged into the 
 task execution workflow of the Ostara Service.
 
+## Users guide
+The tool recognizes the following command line arguments:
+
+    -a,--disableAddons <arg>     Comma separated list of addons to be
+                                 disabled. Available addons: List(...)
+    -b,--disableBackup           Do not take back up of the modified files
+    -d,--taskid <arg>            [Web UI only] Upgrade task ID
+    -E,--deleteEbaProject        Physically deletes the EBA project, not just
+                                 the reference from the top-level POM
+    -f,--forceLatestVersion      Force updating versions of missing
+                                 dependencies to the latest in platform repository
+    -h,--help                    Displays this help.
+    -i,--input <arg>             The project's root directory which contains
+                                 the top-level pom or full path to the pom
+                                 file. Defaults to pom.xml in current
+                                 directory.
+    -R,--platformversion <arg>   The project's platform version. Defaults to
+                                 2.1.1-RELEASE
+    -s,--skipAddons              Do not run any addon operations (e.g. SLF4J
+                                 Migrator).
+    -t,--appTypeOverride <arg>   Override the platform app type (one of Web,
+                                 Service, Messaging or Batch). It will be
+                                 autodetected if not specified.
+
+
+## Developer guide
 While its architecture is generic, Ostara Upgrade ships with built-in features for Java code bases using the Java EE APIs and projects managed by Maven. 
 Its pluggable design allows extensions with support for additional languages, frameworks and tools. Due to its permissive Apache license the extensions can
 be both open-source and proprietary, depending on the needs of organizations. Our recommendation is for open-source extensions since they can 
 leverage the mindshare of the open-source community and is the widest distribution channel to the largest possible number of users. 
 
-## Upgrade chaining
-
+### Upgrade chaining
 The key feature of Ostara Upgrade is the platform version range specific transformations and their chaining. This works with two abstractions:
 * the upgrade step
 * the upgrade path
@@ -18,8 +43,8 @@ Below is an example Ostara configuration.
 
 ![Ostara Upgrade Chaining](img/ostara-upgrade-chaining.png)
 
-### Upgrade step
-#### Overview
+#### Upgrade step
+##### Overview
 
 Describes all the operations that are to be performed on a project to upgrade it from a version to the subsequent one.
 As platform versions are released, each new release will add changes to the collection of APIs that it ships with.
@@ -40,22 +65,22 @@ An additional use case is for emergency upgrades. While releasing a new platform
 one or more artifacts could be the faster way to release the patch. A dedicated upgrade step can then be combined with a mass rollout features to that
 all users of the application will get the patched platform in a very short time frame. 
 
-#### The Upgrade step API
+##### The Upgrade step API
 
 Parent class: org.ebaysf.ostara.upgrade.paths.UpgradeStep
 API: Link to the JavaDoc and/or code
 
-### Upgrade path
+#### Upgrade path
 An upgrade path is a sequence of upgrade steps. It is constructed dynamically at runtime by Ostara Upgrade based on the source platform version 
 that is detected within the application and the target version that is specified to or detected by Ostara. 
  
-### Addon
+#### Addon
 Parent class: com.ebay.raptor.platform.upgrader.paths.UpgradeAddon
 Executes arbitrary logic on the project's files. All registered in UpgradeAddonRegistry.
 
 Addons attach to upgrade steps and they are intended to encapsulate upgrade logic that is not supported by the upgrade step API.
 
-### Execution flow
+#### Execution flow
 
 UpgradeMain.main
 * migrateAll
@@ -68,5 +93,4 @@ UpgradeMain.main
           * for every upgrade path: processWebOrServiceProject/processLibraryProject/processBatchProject/processRegularProject
         * for every upgradePath: postprocessProject
         * for every upgrade path: run addons
-
 
